@@ -3,20 +3,22 @@ package com.kmapps.hms.common.response;
 import java.time.Instant;
 import java.util.List;
 
-import lombok.Data;
+import lombok.*;
 
-@Data
+@Getter
+@Setter
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class ErrorResponse {
 
-    private Boolean success;
+    @Builder.Default
+    private boolean success = false;
     private int status;
     private String message;
     private String path;
-    private Instant timestamp;
+    @Builder.Default
+    private Instant timestamp = Instant.now();
     private List<FieldErrorResponse> errors;
         
-    public ErrorResponse() {
-        this.success = false;
-        this.timestamp = Instant.now();
-    }
 }

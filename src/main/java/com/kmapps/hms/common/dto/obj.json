@@ -1,0 +1,19 @@
+{
+  "name": "HospitalService",
+  "age": 1,
+  "hobbies": ["Reading", "Traveling", "Cooking"],
+  "addresses": [
+    {
+      "street": "123 Main St",
+      "city": "Anytown",
+      "state": "CA",
+      "zip": "12345"
+    },
+    {
+      "street": "456 Elm St",
+      "city": "Othertown",
+      "state": "NY",
+      "zip": "67890"
+    }
+  ]
+}
