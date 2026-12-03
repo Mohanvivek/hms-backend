@@ -24,4 +24,6 @@ public interface HospitalRepository extends JpaRepository<Hospital, Long> {
                         + "(h.isActive = :isActive)")
         Page<Hospital> getHospital(List<String> hospitalCodeList, String hospitalName,
                         String registrationNumber, String website, boolean isActive, Pageable pageable);
+
+        Long deleteByHospitalCode(String hospitalCode);
 }

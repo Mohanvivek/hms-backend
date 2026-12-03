@@ -14,6 +14,7 @@ import com.kmapps.hms.common.exception.DuplicateResourceException;
 import com.kmapps.hms.common.exception.ResourceNotFoundException;
 import com.kmapps.hms.hospital.dto.HospitalRequest;
 import com.kmapps.hms.hospital.dto.HospitalResponse;
+import com.kmapps.hms.hospital.dto.HospitalUpdateRequest;
 import com.kmapps.hms.hospital.entity.Hospital;
 import com.kmapps.hms.hospital.mapper.HospitalMapper;
 import com.kmapps.hms.hospital.repository.HospitalRepository;
@@ -45,18 +46,24 @@ public class HospitalServiceImpl implements HospitalService {
 
     }
 
-    public HospitalResponse updateHospital(HospitalRequest hospitalRequest) {
-        hospitalRepository.findByHospitalCode(hospitalRequest.getHospitalCode())
+    @Transactional
+    public HospitalResponse updateHospital(String hospitalCode, HospitalUpdateRequest hospitalUpdateRequest) {
+        Hospital hospital = hospitalRepository.findByHospitalCode(hospitalCode)
                 .orElseThrow(() -> new ResourceNotFoundException(
-                        "Hospital with code " + hospitalRequest.getHospitalCode() + " not found"));
+                        "Hospital with code " + hospitalCode + " not found"));
+        hospitalMapper.updateHospitalFromUpdateRequest(hospitalUpdateRequest, hospital);
+        Hospital updatedHospital = hospitalRepository.save(hospital);
 
-        return null;
+        return hospitalMapper.toResponse(updatedHospital);
     }
 
     @Override
     public boolean deleteHospital(String hospitalCode) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'deleteHospital'");
+        hospitalRepository.findByHospitalCode(hospitalCode)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Hospital with code " + hospitalCode + " not found"));
+        Long deletedCount = hospitalRepository.deleteByHospitalCode(hospitalCode);
+        return deletedCount > 0;
     }
 
     @Override

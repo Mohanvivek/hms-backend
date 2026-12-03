@@ -3,7 +3,7 @@ package com.kmapps.hms.common.utility;
 import java.util.Arrays;
 import java.util.List;
 
-public class commonutility {
+public class CommonUtility {
     public static String stringNullCheck(String str) {
         return str == null || str.trim().isEmpty() ? null : str.trim();
     }

@@ -4,12 +4,11 @@ import java.util.List;
 
 import com.kmapps.hms.hospital.dto.HospitalRequest;
 import com.kmapps.hms.hospital.dto.HospitalResponse;
+import com.kmapps.hms.hospital.dto.HospitalUpdateRequest;
 
 public interface HospitalService {
 
     HospitalResponse addHospital(HospitalRequest hospitalRequest);
-
-    HospitalResponse updateHospital(HospitalRequest hospitalRequest);
 
     boolean deleteHospital(String hospitalCode);
 
@@ -22,4 +21,6 @@ public interface HospitalService {
             int page,
             int size,
             String order);
+
+    HospitalResponse updateHospital(String hospitalCode, HospitalUpdateRequest hospitalUpdateRequest);
 }
