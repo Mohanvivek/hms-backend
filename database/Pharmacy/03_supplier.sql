@@ -28,3 +28,6 @@ CREATE TABLE supplier (
     deleted_by BIGINT
 
 );
+
+-- Indexes for supplier
+CREATE INDEX idx_supplier_name ON supplier(name);

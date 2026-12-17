@@ -1,5 +1,3 @@
-
-
 -- ============================================================
 -- 6. PURCHASE INVOICE
 -- ============================================================
@@ -87,3 +85,6 @@ CREATE TABLE purchase_invoice (
         )
 );
 
+-- Indexes for purchase_invoice
+CREATE INDEX idx_purchase_invoice_date ON purchase_invoice(pharmacy_id, invoice_date);
+CREATE INDEX idx_purchase_invoice_supplier ON purchase_invoice(supplier_id);

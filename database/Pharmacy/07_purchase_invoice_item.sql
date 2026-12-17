@@ -89,3 +89,7 @@ CREATE TABLE purchase_invoice_item (
         )
 );
 
+-- Indexes for purchase_invoice_item
+CREATE INDEX idx_purchase_item_invoice ON purchase_invoice_item(purchase_invoice_id);
+CREATE INDEX idx_purchase_item_batch ON purchase_invoice_item(batch_id);
+CREATE INDEX idx_purchase_item_medicine ON purchase_invoice_item(medicine_id);

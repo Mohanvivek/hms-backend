@@ -1,4 +1,3 @@
-
 CREATE TABLE sales_invoice (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 
@@ -74,4 +73,6 @@ CREATE TABLE sales_invoice (
         )
 );
 
-
+-- Indexes for sales_invoice
+CREATE INDEX idx_sales_invoice_date ON sales_invoice(pharmacy_id, sale_date);
+CREATE INDEX idx_sales_invoice_patient ON sales_invoice(patient_id);

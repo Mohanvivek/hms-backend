@@ -1,4 +1,3 @@
-
 CREATE TABLE medicine_stock_settings (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 
@@ -32,3 +31,6 @@ CREATE TABLE medicine_stock_settings (
     CONSTRAINT chk_reorder_level
         CHECK (reorder_level >= minimum_stock)
 );
+
+-- Indexes for medicine_stock_settings
+CREATE INDEX idx_stock_settings_medicine ON medicine_stock_settings(medicine_id);

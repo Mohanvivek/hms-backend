@@ -38,3 +38,7 @@ CREATE TABLE inventory_transaction (
         CHECK (unit_cost IS NULL OR unit_cost >= 0)
 );
 
+-- Indexes for inventory_transaction
+CREATE INDEX idx_inventory_transaction_batch_date ON inventory_transaction(pharmacy_id, batch_id, created_at);
+CREATE INDEX idx_inventory_transaction_batch ON inventory_transaction(batch_id);
+CREATE INDEX idx_inventory_transaction_reference ON inventory_transaction(reference_type, reference_id);

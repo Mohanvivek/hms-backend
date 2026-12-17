@@ -1,4 +1,3 @@
-
 CREATE TABLE sales_invoice_item (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 
@@ -7,7 +6,7 @@ CREATE TABLE sales_invoice_item (
     medicine_id BIGINT NOT NULL,
     batch_id BIGINT NOT NULL,
 
-    quantity NUMERIC(14,3) NOT NULL,
+    quantity INTEGER NOT NULL,
 
     -- MRP snapshot per retail pack.
     mrp NUMERIC(12,2) NOT NULL,
@@ -81,3 +80,7 @@ CREATE TABLE sales_invoice_item (
         )
 );
 
+-- Indexes for sales_invoice_item
+CREATE INDEX idx_sales_item_invoice ON sales_invoice_item(sales_invoice_id);
+CREATE INDEX idx_sales_item_batch ON sales_invoice_item(batch_id);
+CREATE INDEX idx_sales_item_medicine ON sales_invoice_item(medicine_id);

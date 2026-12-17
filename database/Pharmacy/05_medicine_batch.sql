@@ -1,4 +1,3 @@
-
 CREATE TABLE medicine_batch (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 
@@ -34,3 +33,6 @@ CREATE TABLE medicine_batch (
     CONSTRAINT chk_batch_mrp
         CHECK (mrp >= 0)
 );
+
+-- Indexes for medicine_batch
+CREATE INDEX idx_batch_medicine_expiry ON medicine_batch(medicine_id, expiry_date);

@@ -1,4 +1,4 @@
-REATE TABLE inventory_stock (
+CREATE TABLE inventory_stock (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 
     pharmacy_id BIGINT NOT NULL,
@@ -26,3 +26,6 @@ REATE TABLE inventory_stock (
     CONSTRAINT chk_stock_on_hand
         CHECK (quantity_on_hand >= 0)
 );
+
+-- Indexes for inventory_stock
+CREATE INDEX idx_inventory_stock_batch ON inventory_stock(batch_id);

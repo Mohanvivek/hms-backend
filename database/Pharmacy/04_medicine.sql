@@ -41,3 +41,6 @@ CREATE TABLE medicine (
             OR default_gst_rate BETWEEN 0 AND 100
         )
 );
+
+-- Indexes for medicine
+CREATE INDEX idx_medicine_manufacturer ON medicine(manufacturer_id);
