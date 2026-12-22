@@ -7,7 +7,6 @@ CREATE TABLE medicine_batch (
     expiry_date DATE NOT NULL,
 
     -- Number of inventory units represented by the pack MRP.
-    -- Tablet strip = 10; syrup bottle = 1.
     count INTEGER NOT NULL,
 
     -- MRP per labelled retail pack.
@@ -16,6 +15,9 @@ CREATE TABLE medicine_batch (
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     created_by BIGINT,
 
+    updated_at TIMESTAMPTZ,
+    updated_by BIGINT,
+
     CONSTRAINT fk_batch_medicine
         FOREIGN KEY (medicine_id)
         REFERENCES medicine(id),
@@ -23,7 +25,6 @@ CREATE TABLE medicine_batch (
     CONSTRAINT uq_medicine_batch_number
         UNIQUE (medicine_id, batch_no),
 
-    -- Required for composite foreign keys from invoice items.
     CONSTRAINT uq_batch_id_medicine
         UNIQUE (id, medicine_id),
 
@@ -31,8 +32,9 @@ CREATE TABLE medicine_batch (
         CHECK (count > 0),
 
     CONSTRAINT chk_batch_mrp
-        CHECK (mrp >= 0)
+        CHECK (mrp > 0)
 );
 
--- Indexes for medicine_batch
-CREATE INDEX idx_batch_medicine_expiry ON medicine_batch(medicine_id, expiry_date);
+-- FEFO lookup and ordering
+CREATE INDEX idx_batch_medicine_expiry_id
+ON medicine_batch(medicine_id, expiry_date, id);

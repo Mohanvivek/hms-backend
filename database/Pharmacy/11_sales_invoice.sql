@@ -15,7 +15,7 @@ CREATE TABLE sales_invoice (
     sex VARCHAR(10),
     age INTEGER,
     phone VARCHAR(20),
-    address VARCHAR(250),
+    address VARCHAR(100),
 
     subtotal NUMERIC(14,2) NOT NULL DEFAULT 0,
 

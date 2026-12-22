@@ -44,3 +44,8 @@ CREATE TABLE medicine (
 
 -- Indexes for medicine
 CREATE INDEX idx_medicine_manufacturer ON medicine(manufacturer_id);
+
+CREATE INDEX idx_medicine_name_active
+ON medicine (LOWER(name) text_pattern_ops)
+WHERE is_active = TRUE
+  AND is_deleted = FALSE;
